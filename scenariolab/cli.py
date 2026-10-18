@@ -61,6 +61,12 @@ def build_parser() -> argparse.ArgumentParser:
     coverage.add_argument("--baseline", type=Path, default=REPO_ROOT / "coverage" / "baseline.json")
     coverage.add_argument("--write-baseline", action="store_true")
     coverage.add_argument("--check", action="store_true")
+    coverage.add_argument(
+        "--allow-drop",
+        type=float,
+        default=0.0,
+        help="allowed weighted coverage-score drop as a fraction (0.0 = no drop)",
+    )
 
     report = subparsers.add_parser("report", help="write Markdown report and PNG charts")
     report.add_argument("--data-dir", type=Path, default=REPO_ROOT / "data")
@@ -119,7 +125,7 @@ def cmd_metrics(args: argparse.Namespace) -> int:
         print(f"VALIDATION FAILED\n{exc}", file=sys.stderr)
         return 1
 
-    db = build_db(args.data_dir, args.db_path, scenarios)
+    db = build_db(args.data_dir, args.db_path, scenarios, requirements)
     try:
         result = compute_all(
             db, scenarios, artifacts_dir=args.artifacts_dir, data_dir=args.data_dir
@@ -134,8 +140,58 @@ def cmd_metrics(args: argparse.Namespace) -> int:
 
 
 def cmd_coverage(args: argparse.Namespace) -> int:
-    print("coverage is implemented in step 4", file=sys.stderr)
-    return 2
+    from .coverage import (
+        build_matrix,
+        compare,
+        format_matrix,
+        gate,
+        load_snapshot,
+        publish_to_db,
+        write_snapshot,
+    )
+    from .db import build_db
+    from .metrics import load_scenario_results
+
+    try:
+        requirements = load_requirements(args.requirements)
+        scenarios = load_scenarios(args.scenarios_dir, requirements)
+    except ScenarioValidationError as exc:
+        print(f"VALIDATION FAILED\n{exc}", file=sys.stderr)
+        return 1
+
+    db = build_db(args.data_dir, args.db_path, scenarios, requirements)
+    try:
+        scenario_results = load_scenario_results(db, scenarios)
+        matrix = build_matrix(scenarios, requirements, scenario_results)
+        publish_to_db(db, matrix)
+    finally:
+        db.close()
+
+    print(format_matrix(matrix))
+    written = write_snapshot(
+        matrix,
+        artifacts_dir=args.artifacts_dir,
+        baseline_path=args.baseline if args.write_baseline else None,
+    )
+    print(f"Wrote {written['artifact']}")
+    if "baseline" in written:
+        print(f"Wrote baseline {written['baseline']}")
+
+    if not args.check:
+        return 0
+
+    baseline = load_snapshot(args.baseline)
+    if baseline is None:
+        written = write_snapshot(
+            matrix,
+            artifacts_dir=args.artifacts_dir,
+            baseline_path=args.baseline,
+        )
+        print(f"No baseline found; wrote initial baseline {written['baseline']}.")
+        return 0
+
+    diff = compare(baseline, matrix)
+    return gate(diff, allow_drop=args.allow_drop)
 
 
 def cmd_report(args: argparse.Namespace) -> int:

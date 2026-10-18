@@ -1,0 +1,602 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-18T07:50:56+00:00",
+  "matrix_hash": "375daf5ce506abdb9fecb8351818103d1233b2912664eef4ee1a82660e54edcc",
+  "coverage_score": 0.419355,
+  "coverage_score_percent": 41.94,
+  "requirement_count": 12,
+  "covered_count": 11,
+  "passing_count": 5,
+  "failing_count": 6,
+  "uncovered_count": 1,
+  "requirements": {
+    "REQ-BL-01": {
+      "requirement_id": "REQ-BL-01",
+      "text": "When blocked, the vehicle shall request remote assistance and connect within 8 s at p95.",
+      "category": "blockage_management",
+      "criticality": "high",
+      "weight": 3,
+      "status": "covered_and_passing",
+      "covering_scenarios": [
+        "BLK-001",
+        "BLK-002",
+        "BLK-003",
+        "BLK-004"
+      ],
+      "passing_scenarios": [
+        "BLK-001",
+        "BLK-002",
+        "BLK-003",
+        "BLK-004"
+      ],
+      "failing_scenarios": []
+    },
+    "REQ-BL-02": {
+      "requirement_id": "REQ-BL-02",
+      "text": "A blocked or stuck vehicle shall reach a safe stop within 4 s.",
+      "category": "blockage_management",
+      "criticality": "high",
+      "weight": 3,
+      "status": "covered_and_passing",
+      "covering_scenarios": [
+        "BLK-001",
+        "BLK-002",
+        "BLK-003",
+        "BLK-004"
+      ],
+      "passing_scenarios": [
+        "BLK-001",
+        "BLK-002",
+        "BLK-003",
+        "BLK-004"
+      ],
+      "failing_scenarios": []
+    },
+    "REQ-DM-01": {
+      "requirement_id": "REQ-DM-01",
+      "text": "In degraded mode the vehicle shall reach a minimal-risk condition within 8 s.",
+      "category": "degraded_operation",
+      "criticality": "high",
+      "weight": 3,
+      "status": "covered_but_failing",
+      "covering_scenarios": [
+        "DEG-001",
+        "DEG-002",
+        "DEG-003",
+        "DEG-004"
+      ],
+      "passing_scenarios": [
+        "DEG-001",
+        "DEG-002",
+        "DEG-003"
+      ],
+      "failing_scenarios": [
+        "DEG-004"
+      ]
+    },
+    "REQ-DM-02": {
+      "requirement_id": "REQ-DM-02",
+      "text": "Degraded-mode dwell shall not exceed 12 s at the 95th percentile.",
+      "category": "degraded_operation",
+      "criticality": "medium",
+      "weight": 2,
+      "status": "covered_but_failing",
+      "covering_scenarios": [
+        "DEG-001",
+        "DEG-002",
+        "DEG-004"
+      ],
+      "passing_scenarios": [
+        "DEG-001",
+        "DEG-002"
+      ],
+      "failing_scenarios": [
+        "DEG-004"
+      ]
+    },
+    "REQ-FP-01": {
+      "requirement_id": "REQ-FP-01",
+      "text": "On a sensor fault the vehicle shall reach a safe stop within 4 s.",
+      "category": "fault_protection",
+      "criticality": "high",
+      "weight": 3,
+      "status": "covered_but_failing",
+      "covering_scenarios": [
+        "FLT-001",
+        "FLT-002",
+        "FLT-004"
+      ],
+      "passing_scenarios": [
+        "FLT-001",
+        "FLT-004"
+      ],
+      "failing_scenarios": [
+        "FLT-002"
+      ]
+    },
+    "REQ-FP-02": {
+      "requirement_id": "REQ-FP-02",
+      "text": "A sensor fault shall be detected within 0.7 s at the 95th percentile.",
+      "category": "fault_protection",
+      "criticality": "high",
+      "weight": 3,
+      "status": "covered_and_passing",
+      "covering_scenarios": [
+        "FLT-001",
+        "FLT-003",
+        "FLT-004"
+      ],
+      "passing_scenarios": [
+        "FLT-001",
+        "FLT-003",
+        "FLT-004"
+      ],
+      "failing_scenarios": []
+    },
+    "REQ-FP-03": {
+      "requirement_id": "REQ-FP-03",
+      "text": "Sensor-fault scenarios shall require remote assistance in no more than 20% of runs.",
+      "category": "fault_protection",
+      "criticality": "medium",
+      "weight": 2,
+      "status": "covered_and_passing",
+      "covering_scenarios": [
+        "FLT-003"
+      ],
+      "passing_scenarios": [
+        "FLT-003"
+      ],
+      "failing_scenarios": []
+    },
+    "REQ-FP-04": {
+      "requirement_id": "REQ-FP-04",
+      "text": "A fault during a lane change shall end in a safe stop within 4.5 s.",
+      "category": "fault_protection",
+      "criticality": "high",
+      "weight": 3,
+      "status": "covered_but_failing",
+      "covering_scenarios": [
+        "FLT-005"
+      ],
+      "passing_scenarios": [],
+      "failing_scenarios": [
+        "FLT-005"
+      ]
+    },
+    "REQ-RA-01": {
+      "requirement_id": "REQ-RA-01",
+      "text": "Remote-assistance handoff latency shall not exceed 8 s at p95.",
+      "category": "remote_assistance",
+      "criticality": "high",
+      "weight": 3,
+      "status": "covered_but_failing",
+      "covering_scenarios": [
+        "RA-001",
+        "RA-002",
+        "RA-003"
+      ],
+      "passing_scenarios": [
+        "RA-001",
+        "RA-003"
+      ],
+      "failing_scenarios": [
+        "RA-002"
+      ]
+    },
+    "REQ-RA-02": {
+      "requirement_id": "REQ-RA-02",
+      "text": "At least 95% of remote-assistance requests shall resolve without a timeout.",
+      "category": "remote_assistance",
+      "criticality": "high",
+      "weight": 3,
+      "status": "covered_but_failing",
+      "covering_scenarios": [
+        "RA-001",
+        "RA-002",
+        "RA-004"
+      ],
+      "passing_scenarios": [
+        "RA-001"
+      ],
+      "failing_scenarios": [
+        "RA-002",
+        "RA-004"
+      ]
+    },
+    "REQ-RA-03": {
+      "requirement_id": "REQ-RA-03",
+      "text": "Remote-assistance scenarios shall react to a fault within 1.5 s at p95.",
+      "category": "remote_assistance",
+      "criticality": "medium",
+      "weight": 2,
+      "status": "covered_and_passing",
+      "covering_scenarios": [
+        "RA-001",
+        "RA-003"
+      ],
+      "passing_scenarios": [
+        "RA-001",
+        "RA-003"
+      ],
+      "failing_scenarios": []
+    },
+    "REQ-RA-04": {
+      "requirement_id": "REQ-RA-04",
+      "text": "Every remote-assistance session shall be archived for seven-year audit retention.",
+      "category": "remote_assistance",
+      "criticality": "low",
+      "weight": 1,
+      "status": "uncovered",
+      "covering_scenarios": [],
+      "passing_scenarios": [],
+      "failing_scenarios": []
+    }
+  },
+  "coverage_by_scenario_category": {
+    "sensor_fault": {
+      "requirements": 4,
+      "covered": 4,
+      "passing": 2,
+      "coverage_pct": 50.0
+    },
+    "degraded_mode": {
+      "requirements": 2,
+      "covered": 2,
+      "passing": 0,
+      "coverage_pct": 0.0
+    },
+    "stuck_blocked": {
+      "requirements": 2,
+      "covered": 2,
+      "passing": 2,
+      "coverage_pct": 100.0
+    },
+    "remote_assistance": {
+      "requirements": 3,
+      "covered": 3,
+      "passing": 1,
+      "coverage_pct": 33.33
+    }
+  },
+  "coverage_by_requirement_category": {
+    "blockage_management": {
+      "requirements": 2,
+      "covered": 2,
+      "passing": 2,
+      "coverage_pct": 100.0
+    },
+    "degraded_operation": {
+      "requirements": 2,
+      "covered": 2,
+      "passing": 0,
+      "coverage_pct": 0.0
+    },
+    "fault_protection": {
+      "requirements": 4,
+      "covered": 4,
+      "passing": 2,
+      "coverage_pct": 50.0
+    },
+    "remote_assistance": {
+      "requirements": 4,
+      "covered": 3,
+      "passing": 1,
+      "coverage_pct": 25.0
+    }
+  },
+  "scenarios": [
+    {
+      "scenario_id": "BLK-001",
+      "title": "Construction blockage requiring remote assistance",
+      "category": "stuck_blocked",
+      "severity": 2,
+      "version": 1,
+      "requirement_ids": [
+        "REQ-BL-01",
+        "REQ-BL-02"
+      ],
+      "fingerprint": "f47c0db1490097b0a17ee2262f396426307242bbd041f14807b00056d82db2eb",
+      "passed": true
+    },
+    {
+      "scenario_id": "BLK-002",
+      "title": "Double-parked vehicle in a narrow lane",
+      "category": "stuck_blocked",
+      "severity": 2,
+      "version": 1,
+      "requirement_ids": [
+        "REQ-BL-01",
+        "REQ-BL-02"
+      ],
+      "fingerprint": "ac741f69507999791973265664bdc1993fc1dfddd7cfce7ae13e37bdf60e02e7",
+      "passed": true
+    },
+    {
+      "scenario_id": "BLK-003",
+      "title": "Stuck in intersection after fault",
+      "category": "stuck_blocked",
+      "severity": 3,
+      "version": 1,
+      "requirement_ids": [
+        "REQ-BL-01",
+        "REQ-BL-02"
+      ],
+      "fingerprint": "a352f9acd0a1e5a22a2c49f92a1c909a11a3cb6d1758ada7520a3afa838ca048",
+      "passed": true
+    },
+    {
+      "scenario_id": "BLK-004",
+      "title": "Debris blockage after minor collision",
+      "category": "stuck_blocked",
+      "severity": 2,
+      "version": 1,
+      "requirement_ids": [
+        "REQ-BL-01",
+        "REQ-BL-02"
+      ],
+      "fingerprint": "1c4e25559afdba483882304265fb9b678e4ba46d33ef53b97ce96d090508c7c3",
+      "passed": true
+    },
+    {
+      "scenario_id": "DEG-001",
+      "title": "Compute-node restart in degraded mode",
+      "category": "degraded_mode",
+      "severity": 3,
+      "version": 1,
+      "requirement_ids": [
+        "REQ-DM-01",
+        "REQ-DM-02"
+      ],
+      "fingerprint": "17d94e8c9ea9f272853ae3004e37cf0348ae1b36e921cd4c96aa6eaad8c9a9fe",
+      "passed": true
+    },
+    {
+      "scenario_id": "DEG-002",
+      "title": "Redundant-brake degraded stop",
+      "category": "degraded_mode",
+      "severity": 3,
+      "version": 1,
+      "requirement_ids": [
+        "REQ-DM-01",
+        "REQ-DM-02"
+      ],
+      "fingerprint": "5fe4712594a8b77e1b7cdf73f6091225776f6c4c8375dbfa32f92849aaf5b305",
+      "passed": true
+    },
+    {
+      "scenario_id": "DEG-003",
+      "title": "Degraded mode after GPS loss",
+      "category": "degraded_mode",
+      "severity": 2,
+      "version": 1,
+      "requirement_ids": [
+        "REQ-DM-01"
+      ],
+      "fingerprint": "769c188e089a615ba59efb82565a5707e69045aadb8d7acaf03f9dcdbb17b6ff",
+      "passed": true
+    },
+    {
+      "scenario_id": "DEG-004",
+      "title": "Thermal derating at highway speed",
+      "category": "degraded_mode",
+      "severity": 3,
+      "version": 1,
+      "requirement_ids": [
+        "REQ-DM-01",
+        "REQ-DM-02"
+      ],
+      "fingerprint": "b1ab23661663726b316df4b5b8a92fece563006e3fa6789d1d32cffa9e6b103e",
+      "passed": false
+    },
+    {
+      "scenario_id": "FLT-001",
+      "title": "Lidar dropout at speed",
+      "category": "sensor_fault",
+      "severity": 2,
+      "version": 1,
+      "requirement_ids": [
+        "REQ-FP-01",
+        "REQ-FP-02"
+      ],
+      "fingerprint": "4a65e00b95731ff6021f03c1a66d7664330865fb22c74151717b3f4743a3c647",
+      "passed": true
+    },
+    {
+      "scenario_id": "FLT-002",
+      "title": "Camera blinding at highway speed",
+      "category": "sensor_fault",
+      "severity": 3,
+      "version": 1,
+      "requirement_ids": [
+        "REQ-FP-01"
+      ],
+      "fingerprint": "74bfa3b0c4716257e4b7de9f76ddbf034ccb78689554b82aec0d602f6538e620",
+      "passed": false
+    },
+    {
+      "scenario_id": "FLT-003",
+      "title": "IMU bias fault",
+      "category": "sensor_fault",
+      "severity": 2,
+      "version": 1,
+      "requirement_ids": [
+        "REQ-FP-02",
+        "REQ-FP-03"
+      ],
+      "fingerprint": "3b722895508b0c43a64ff2c4567dc18de73350a36926a2f148238dbc759a39dc",
+      "passed": true
+    },
+    {
+      "scenario_id": "FLT-004",
+      "title": "Radar dropout in heavy rain",
+      "category": "sensor_fault",
+      "severity": 2,
+      "version": 1,
+      "requirement_ids": [
+        "REQ-FP-01",
+        "REQ-FP-02"
+      ],
+      "fingerprint": "a64e2aace96e2eb2921bed9243940ba2375a8c823155c7118d576f108132b0ce",
+      "passed": true
+    },
+    {
+      "scenario_id": "FLT-005",
+      "title": "Lidar fault during a lane change",
+      "category": "sensor_fault",
+      "severity": 3,
+      "version": 1,
+      "requirement_ids": [
+        "REQ-FP-04"
+      ],
+      "fingerprint": "becf88a24c0a781203970b3742662d605f712264ee55c14c3b22fbba896042d0",
+      "passed": false
+    },
+    {
+      "scenario_id": "RA-001",
+      "title": "Failed unprotected left needing RA guidance",
+      "category": "remote_assistance",
+      "severity": 2,
+      "version": 1,
+      "requirement_ids": [
+        "REQ-RA-01",
+        "REQ-RA-02",
+        "REQ-RA-03"
+      ],
+      "fingerprint": "bf686755ee53af1bb835a2548f4ac1f3fe6f41510cbd07d14cc080572506bcef",
+      "passed": true
+    },
+    {
+      "scenario_id": "RA-002",
+      "title": "RA request with slow operator response",
+      "category": "remote_assistance",
+      "severity": 3,
+      "version": 1,
+      "requirement_ids": [
+        "REQ-RA-01",
+        "REQ-RA-02"
+      ],
+      "fingerprint": "465fad3190daf33176977c06a78aac6881a6b204c94d5af3a3a5779b8c8afccd",
+      "passed": false
+    },
+    {
+      "scenario_id": "RA-003",
+      "title": "RA handoff while occluded at an intersection",
+      "category": "remote_assistance",
+      "severity": 2,
+      "version": 1,
+      "requirement_ids": [
+        "REQ-RA-01",
+        "REQ-RA-03"
+      ],
+      "fingerprint": "63b90f68bd5725e026eb1570fb0c28ad4b53dfcb67736f6d4816d96245374f50",
+      "passed": true
+    },
+    {
+      "scenario_id": "RA-004",
+      "title": "RA operator unreachable timeout",
+      "category": "remote_assistance",
+      "severity": 3,
+      "version": 1,
+      "requirement_ids": [
+        "REQ-RA-02"
+      ],
+      "fingerprint": "99029f2fbd114ae393b77d7003eab9120c2812591e25d10058bfe7d4f7e3dc89",
+      "passed": false
+    }
+  ],
+  "scenario_fingerprints": {
+    "BLK-001": "f47c0db1490097b0a17ee2262f396426307242bbd041f14807b00056d82db2eb",
+    "BLK-002": "ac741f69507999791973265664bdc1993fc1dfddd7cfce7ae13e37bdf60e02e7",
+    "BLK-003": "a352f9acd0a1e5a22a2c49f92a1c909a11a3cb6d1758ada7520a3afa838ca048",
+    "BLK-004": "1c4e25559afdba483882304265fb9b678e4ba46d33ef53b97ce96d090508c7c3",
+    "DEG-001": "17d94e8c9ea9f272853ae3004e37cf0348ae1b36e921cd4c96aa6eaad8c9a9fe",
+    "DEG-002": "5fe4712594a8b77e1b7cdf73f6091225776f6c4c8375dbfa32f92849aaf5b305",
+    "DEG-003": "769c188e089a615ba59efb82565a5707e69045aadb8d7acaf03f9dcdbb17b6ff",
+    "DEG-004": "b1ab23661663726b316df4b5b8a92fece563006e3fa6789d1d32cffa9e6b103e",
+    "FLT-001": "4a65e00b95731ff6021f03c1a66d7664330865fb22c74151717b3f4743a3c647",
+    "FLT-002": "74bfa3b0c4716257e4b7de9f76ddbf034ccb78689554b82aec0d602f6538e620",
+    "FLT-003": "3b722895508b0c43a64ff2c4567dc18de73350a36926a2f148238dbc759a39dc",
+    "FLT-004": "a64e2aace96e2eb2921bed9243940ba2375a8c823155c7118d576f108132b0ce",
+    "FLT-005": "becf88a24c0a781203970b3742662d605f712264ee55c14c3b22fbba896042d0",
+    "RA-001": "bf686755ee53af1bb835a2548f4ac1f3fe6f41510cbd07d14cc080572506bcef",
+    "RA-002": "465fad3190daf33176977c06a78aac6881a6b204c94d5af3a3a5779b8c8afccd",
+    "RA-003": "63b90f68bd5725e026eb1570fb0c28ad4b53dfcb67736f6d4816d96245374f50",
+    "RA-004": "99029f2fbd114ae393b77d7003eab9120c2812591e25d10058bfe7d4f7e3dc89"
+  },
+  "requirement_fingerprints": {
+    "REQ-BL-01": "9e79b2d9aa8e6317cbc6a0c03328dc967177201787e030acf5d18a7f6eaa509b",
+    "REQ-BL-02": "94b83c0cbf0b42bb8c0cfec9b93626cfb7621512cb2efb93fcfad46090e5e745",
+    "REQ-DM-01": "bb73ca59fd5c72679a389da7882f60619541455934c54818e73a56f73057ba95",
+    "REQ-DM-02": "d7714852db04176b293d1c750a49fc2df58818a3ba5ef8a523d949ba41b34e91",
+    "REQ-FP-01": "0e6c6f3865774f8475557ec941b63ce31e26edccab441b9be45ea3c357e7379f",
+    "REQ-FP-02": "083f1a0c70269131889edabe63697deecb82994b24d8acf66e758511954c0eb5",
+    "REQ-FP-03": "c76c21b2a0449051000c622d6b5610c6658af2f18ed8b209a328e69bc2ad3f70",
+    "REQ-FP-04": "89ac39332257d8fb89f072f2fdf8a7701faa2b7e7fb0848d832916b2ca037c62",
+    "REQ-RA-01": "c3e77d012ddf709be5a58a2b5fda4962fbabfa8a9ffe2ba28e04bdbccc3d64cd",
+    "REQ-RA-02": "d5531263aa46098365f0a8e7171c2e4cfdc22f172424c1c4f92a587193c2c402",
+    "REQ-RA-03": "06a4c5d237754b68c3f2e765e7945b8cf27376cb9502e764805dad138b4ee805",
+    "REQ-RA-04": "62a3f596ac792013786ca7101d9f939b590bccbc1fe16cfb98a8de96bb6164e2"
+  },
+  "requirement_by_id": {
+    "REQ-BL-01": {
+      "text": "When blocked, the vehicle shall request remote assistance and connect within 8 s at p95.",
+      "category": "blockage_management",
+      "criticality": "high"
+    },
+    "REQ-BL-02": {
+      "text": "A blocked or stuck vehicle shall reach a safe stop within 4 s.",
+      "category": "blockage_management",
+      "criticality": "high"
+    },
+    "REQ-DM-01": {
+      "text": "In degraded mode the vehicle shall reach a minimal-risk condition within 8 s.",
+      "category": "degraded_operation",
+      "criticality": "high"
+    },
+    "REQ-DM-02": {
+      "text": "Degraded-mode dwell shall not exceed 12 s at the 95th percentile.",
+      "category": "degraded_operation",
+      "criticality": "medium"
+    },
+    "REQ-FP-01": {
+      "text": "On a sensor fault the vehicle shall reach a safe stop within 4 s.",
+      "category": "fault_protection",
+      "criticality": "high"
+    },
+    "REQ-FP-02": {
+      "text": "A sensor fault shall be detected within 0.7 s at the 95th percentile.",
+      "category": "fault_protection",
+      "criticality": "high"
+    },
+    "REQ-FP-03": {
+      "text": "Sensor-fault scenarios shall require remote assistance in no more than 20% of runs.",
+      "category": "fault_protection",
+      "criticality": "medium"
+    },
+    "REQ-FP-04": {
+      "text": "A fault during a lane change shall end in a safe stop within 4.5 s.",
+      "category": "fault_protection",
+      "criticality": "high"
+    },
+    "REQ-RA-01": {
+      "text": "Remote-assistance handoff latency shall not exceed 8 s at p95.",
+      "category": "remote_assistance",
+      "criticality": "high"
+    },
+    "REQ-RA-02": {
+      "text": "At least 95% of remote-assistance requests shall resolve without a timeout.",
+      "category": "remote_assistance",
+      "criticality": "high"
+    },
+    "REQ-RA-03": {
+      "text": "Remote-assistance scenarios shall react to a fault within 1.5 s at p95.",
+      "category": "remote_assistance",
+      "criticality": "medium"
+    },
+    "REQ-RA-04": {
+      "text": "Every remote-assistance session shall be archived for seven-year audit retention.",
+      "category": "remote_assistance",
+      "criticality": "low"
+    }
+  }
+}

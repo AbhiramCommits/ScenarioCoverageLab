@@ -14,6 +14,7 @@ import duckdb
 import pandas as pd
 
 from .scenarios import REPO_ROOT, Scenario
+from .schema import Requirement
 
 SQL_DIR = REPO_ROOT / "sql"
 DEFAULT_DATA_DIR = REPO_ROOT / "data"
@@ -128,6 +129,32 @@ def scenario_thresholds_frame(scenarios: list[Scenario]) -> pd.DataFrame:
     )
 
 
+def requirements_frame(requirements: list[Requirement]) -> pd.DataFrame:
+    return pd.DataFrame(
+        [
+            {
+                "requirement_id": req.id,
+                "text": req.text,
+                "category": req.category,
+                "criticality": req.criticality,
+            }
+            for req in requirements
+        ],
+        columns=["requirement_id", "text", "category", "criticality"],
+    )
+
+
+def scenario_requirements_frame(scenarios: list[Scenario]) -> pd.DataFrame:
+    return pd.DataFrame(
+        [
+            {"scenario_id": scenario.id, "requirement_id": requirement_id}
+            for scenario in scenarios
+            for requirement_id in scenario.requirement_ids
+        ],
+        columns=["scenario_id", "requirement_id"],
+    )
+
+
 def load_logs(conn: duckdb.DuckDBPyConnection, data_dir: str | Path = DEFAULT_DATA_DIR) -> dict[str, int]:
     data_dir = Path(data_dir)
     paths = {
@@ -155,6 +182,7 @@ def build_db(
     data_dir: str | Path = DEFAULT_DATA_DIR,
     db_path: str | Path = DEFAULT_DB_PATH,
     scenarios: list[Scenario] | None = None,
+    requirements: list[Requirement] | None = None,
 ) -> duckdb.DuckDBPyConnection:
     """Create a file-backed DuckDB with logs, indexes, views, and thresholds."""
     conn = connect(db_path, fresh=True)
@@ -164,12 +192,19 @@ def build_db(
         from .scenarios import load_scenarios
 
         scenarios = load_scenarios()
+    if requirements is None:
+        from .scenarios import load_requirements
+
+        requirements = load_requirements()
     _create_table(conn, "scenario_thresholds", scenario_thresholds_frame(scenarios))
+    _create_table(conn, "requirements", requirements_frame(requirements))
+    _create_table(conn, "scenario_requirements", scenario_requirements_frame(scenarios))
 
     conn.execute("CREATE INDEX idx_events_run_type ON events(run_id, event_type)")
     conn.execute("CREATE INDEX idx_events_type ON events(event_type)")
     conn.execute("CREATE INDEX idx_telemetry_run_mode ON telemetry(run_id, mode)")
     conn.execute("CREATE INDEX idx_runs_scenario ON runs(scenario_id)")
+    conn.execute("CREATE INDEX idx_scenario_requirements_req ON scenario_requirements(requirement_id)")
     conn.execute(VIEWS)
     conn.execute("CHECKPOINT")
 

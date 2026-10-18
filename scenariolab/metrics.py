@@ -66,23 +66,10 @@ def _scope_row(frame: pd.DataFrame, scope: str) -> dict[str, Any]:
     return _jsonable(rows.iloc[0].to_dict())
 
 
-def compute_all(
-    conn: duckdb.DuckDBPyConnection,
-    scenarios: list[Scenario],
-    artifacts_dir: str | Path = DEFAULT_ARTIFACTS_DIR,
-    data_dir: str | Path = REPO_ROOT / "data",
-) -> dict[str, Any]:
-    """Run every metric SQL file and write metrics.json + metrics_by_scenario.csv."""
-    artifacts_dir = Path(artifacts_dir)
-    artifacts_dir.mkdir(parents=True, exist_ok=True)
-
-    metric_tables: dict[str, pd.DataFrame] = {}
-    for name in METRIC_FILES:
-        metric_tables[name] = run_sql_file(conn, SQL_DIR / f"{name}.sql")
-
-    pass_fail = metric_tables["scenario_pass_fail"]
+def _build_scenario_results(
+    pass_fail: pd.DataFrame, scenarios: list[Scenario]
+) -> list[dict[str, Any]]:
     scenario_by_id = {scenario.id: scenario for scenario in scenarios}
-
     scenario_results: list[dict[str, Any]] = []
     for scenario_id in sorted(pass_fail["scenario_id"].unique()):
         rows = pass_fail[pass_fail["scenario_id"] == scenario_id]
@@ -109,6 +96,33 @@ def compute_all(
                 "checks": checks,
             }
         )
+    return scenario_results
+
+
+def load_scenario_results(
+    conn: duckdb.DuckDBPyConnection, scenarios: list[Scenario]
+) -> list[dict[str, Any]]:
+    """Evaluate scenario thresholds without rewriting metric artifacts."""
+    pass_fail = run_sql_file(conn, SQL_DIR / "scenario_pass_fail.sql")
+    return _build_scenario_results(pass_fail, scenarios)
+
+
+def compute_all(
+    conn: duckdb.DuckDBPyConnection,
+    scenarios: list[Scenario],
+    artifacts_dir: str | Path = DEFAULT_ARTIFACTS_DIR,
+    data_dir: str | Path = REPO_ROOT / "data",
+) -> dict[str, Any]:
+    """Run every metric SQL file and write metrics.json + metrics_by_scenario.csv."""
+    artifacts_dir = Path(artifacts_dir)
+    artifacts_dir.mkdir(parents=True, exist_ok=True)
+
+    metric_tables: dict[str, pd.DataFrame] = {}
+    for name in METRIC_FILES:
+        metric_tables[name] = run_sql_file(conn, SQL_DIR / f"{name}.sql")
+
+    pass_fail = metric_tables["scenario_pass_fail"]
+    scenario_results = _build_scenario_results(pass_fail, scenarios)
 
     passing = [result for result in scenario_results if result["passed"]]
     failing = [result for result in scenario_results if not result["passed"]]
