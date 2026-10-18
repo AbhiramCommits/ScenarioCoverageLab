@@ -206,6 +206,10 @@ def build_db(
     conn.execute("CREATE INDEX idx_runs_scenario ON runs(scenario_id)")
     conn.execute("CREATE INDEX idx_scenario_requirements_req ON scenario_requirements(requirement_id)")
     conn.execute(VIEWS)
+    pass_fail_sql = (SQL_DIR / "scenario_pass_fail.sql").read_text(encoding="utf-8").strip()
+    conn.execute(
+        "CREATE OR REPLACE VIEW v_scenario_pass_fail AS " + pass_fail_sql.rstrip(";")
+    )
     conn.execute("CHECKPOINT")
 
     counts["thresholds"] = len(scenarios)

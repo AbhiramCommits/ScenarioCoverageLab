@@ -69,6 +69,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
 
     report = subparsers.add_parser("report", help="write Markdown report and PNG charts")
+    _common_paths(report)
     report.add_argument("--data-dir", type=Path, default=REPO_ROOT / "data")
     report.add_argument("--db-path", type=Path, default=REPO_ROOT / "data" / "scenariolab.duckdb")
     report.add_argument("--artifacts-dir", type=Path, default=REPO_ROOT / "artifacts")
@@ -81,6 +82,7 @@ def build_parser() -> argparse.ArgumentParser:
     run_all.add_argument("--db-path", type=Path, default=REPO_ROOT / "data" / "scenariolab.duckdb")
     run_all.add_argument("--artifacts-dir", type=Path, default=REPO_ROOT / "artifacts")
     run_all.add_argument("--baseline", type=Path, default=REPO_ROOT / "coverage" / "baseline.json")
+    run_all.add_argument("--allow-drop", type=float, default=0.0)
 
     return parser
 
@@ -195,13 +197,51 @@ def cmd_coverage(args: argparse.Namespace) -> int:
 
 
 def cmd_report(args: argparse.Namespace) -> int:
-    print("report is implemented in step 5", file=sys.stderr)
-    return 2
+    from .db import build_db
+    from .report import write_report
+
+    try:
+        requirements = load_requirements(args.requirements)
+        scenarios = load_scenarios(args.scenarios_dir, requirements)
+    except ScenarioValidationError as exc:
+        print(f"VALIDATION FAILED\n{exc}", file=sys.stderr)
+        return 1
+
+    db = build_db(args.data_dir, args.db_path, scenarios, requirements)
+    try:
+        result = write_report(
+            db,
+            scenarios,
+            requirements,
+            artifacts_dir=args.artifacts_dir,
+            data_dir=args.data_dir,
+        )
+    finally:
+        db.close()
+    print(f"Wrote {result['report']}")
+    for name, path in result["figures"].items():
+        print(f"Wrote {path} ({name})")
+    return 0
 
 
 def cmd_all(args: argparse.Namespace) -> int:
-    print("all is implemented in step 5", file=sys.stderr)
-    return 2
+    stages = [
+        ("1/5 validate", cmd_validate),
+        ("2/5 simulate", cmd_simulate),
+        ("3/5 metrics", cmd_metrics),
+        ("4/5 coverage --check", cmd_coverage),
+        ("5/5 report", cmd_report),
+    ]
+    args.check = True
+    args.write_baseline = False
+    for label, command in stages:
+        print(f"\n=== {label} ===")
+        code = command(args)
+        if code != 0:
+            print(f"Stage failed: {label} (exit {code})", file=sys.stderr)
+            return code
+    print("\nAll stages completed successfully.")
+    return 0
 
 
 COMMANDS = {
