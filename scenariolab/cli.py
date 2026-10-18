@@ -95,8 +95,17 @@ def cmd_validate(args: argparse.Namespace) -> int:
 
 
 def cmd_simulate(args: argparse.Namespace) -> int:
-    print("simulate is implemented in step 2", file=sys.stderr)
-    return 2
+    from .simulator import simulate_fleet
+
+    try:
+        requirements = load_requirements(args.requirements)
+        scenarios = load_scenarios(args.scenarios_dir, requirements)
+    except ScenarioValidationError as exc:
+        print(f"VALIDATION FAILED\n{exc}", file=sys.stderr)
+        return 1
+    print(f"Loaded {len(scenarios)} scenarios; simulating with seed {args.seed}.")
+    simulate_fleet(scenarios, seed=args.seed, out_dir=args.out)
+    return 0
 
 
 def cmd_metrics(args: argparse.Namespace) -> int:

@@ -17,7 +17,7 @@ params:
   decel_limit_mps2: 6.0
   road_friction: 0.85
   sensor_dropout_pct: 40.0
-  p_ra: 0.32
+  p_ra: 0.15
 expectations:
   time_to_safe_stop_s: {op: "<=", value: 3.5}
   intervention_rate: {op: "<=", value: 0.20}

@@ -8,7 +8,7 @@ description: >
 severity: 2
 requirement_ids: [REQ-FP-01, REQ-FP-02]
 params:
-  initial_speed_mps: 15.0
+  initial_speed_mps: 12.0
   fault_onset_s: 4.0
   behavior: safe_stop
   fault_type: radar_dropout

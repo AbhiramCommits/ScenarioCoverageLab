@@ -16,7 +16,7 @@ params:
   reaction_delay_s: 0.3
   decel_limit_mps2: 3.5
   road_friction: 0.9
-  ra_response_delay_s: 4.0
+  ra_response_delay_s: 9.0
   ra_timeout_s: 6.0
   p_ra: 1.0
 expectations:
