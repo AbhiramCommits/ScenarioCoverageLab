@@ -161,8 +161,7 @@ def _plot_coverage_heatmap(matrix: dict[str, Any], path: Path) -> None:
                 values[row_index, column_index] = 1 if scenario_passed[scenario_id] else 0
 
     fig, ax = plt.subplots(figsize=(14, 5.8))
-    cmap = ListedColormap(["#f4b183", FAIL_COLOR, PASS_COLOR])
-    cmap.set_bad("#eeeeee")
+    cmap = ListedColormap(["#f4b183", FAIL_COLOR, PASS_COLOR]).with_extremes(bad="#eeeeee")
     norm = BoundaryNorm([-1.5, -0.5, 0.5, 1.5], cmap.N)
     masked = np.ma.masked_invalid(values)
     image = ax.imshow(masked, aspect="auto", cmap=cmap, norm=norm)

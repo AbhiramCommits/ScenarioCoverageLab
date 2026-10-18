@@ -123,6 +123,7 @@ def load_scenarios(
                         f"{source}: unknown requirement id {rid} "
                         f"(not present in the requirement catalog)"
                     )
+            scenario.source_file = str(path)
             scenarios.append(scenario)
 
     if problems:
