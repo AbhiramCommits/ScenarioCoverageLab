@@ -109,8 +109,28 @@ def cmd_simulate(args: argparse.Namespace) -> int:
 
 
 def cmd_metrics(args: argparse.Namespace) -> int:
-    print("metrics is implemented in step 3", file=sys.stderr)
-    return 2
+    from .db import build_db
+    from .metrics import compute_all, format_summary
+
+    try:
+        requirements = load_requirements(args.requirements)
+        scenarios = load_scenarios(args.scenarios_dir, requirements)
+    except ScenarioValidationError as exc:
+        print(f"VALIDATION FAILED\n{exc}", file=sys.stderr)
+        return 1
+
+    db = build_db(args.data_dir, args.db_path, scenarios)
+    try:
+        result = compute_all(
+            db, scenarios, artifacts_dir=args.artifacts_dir, data_dir=args.data_dir
+        )
+    finally:
+        db.close()
+    print(format_summary(result))
+    print()
+    print(f"Wrote {args.artifacts_dir / 'metrics.json'}")
+    print(f"Wrote {args.artifacts_dir / 'metrics_by_scenario.csv'}")
+    return 0
 
 
 def cmd_coverage(args: argparse.Namespace) -> int:
