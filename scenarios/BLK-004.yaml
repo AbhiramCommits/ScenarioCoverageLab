@@ -1,0 +1,28 @@
+id: BLK-004
+title: Debris blockage after minor collision
+category: stuck_blocked
+description: >
+  Debris from a minor collision blocks the lane at 11 m/s. The vehicle performs
+  a safe stop and requests remote assistance to negotiate a detour.
+severity: 2
+requirement_ids: [REQ-BL-01, REQ-BL-02]
+params:
+  initial_speed_mps: 11.0
+  fault_onset_s: 3.0
+  behavior: blocked_ra
+  fault_type: debris_blockage
+  detect_delay_s: 0.35
+  reaction_delay_s: 0.3
+  decel_limit_mps2: 4.5
+  road_friction: 0.8
+  ra_response_delay_s: 5.5
+  blockage_clear_s: 3.5
+  resume_speed_mps: 5.0
+  resume_duration_s: 4.0
+  p_ra: 1.0
+expectations:
+  time_to_safe_stop_s: {op: "<=", value: 4.5}
+  handoff_latency_p95_s: {op: "<=", value: 8.0}
+  intervention_rate: {op: "<=", value: 1.0}
+runs: 120
+version: 1

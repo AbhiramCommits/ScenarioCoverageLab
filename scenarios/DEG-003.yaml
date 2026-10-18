@@ -1,0 +1,25 @@
+id: DEG-003
+title: Degraded mode after GPS loss
+category: degraded_mode
+description: >
+  GPS localization is lost in an urban canyon at 17 m/s. The stack falls back
+  to map-and-odometry degraded mode and performs a programmed stop.
+severity: 2
+requirement_ids: [REQ-DM-01]
+params:
+  initial_speed_mps: 17.0
+  fault_onset_s: 3.0
+  behavior: degraded_stop
+  fault_type: gps_loss
+  detect_delay_s: 0.6
+  reaction_delay_s: 0.35
+  decel_limit_mps2: 5.0
+  road_friction: 0.8
+  sensor_dropout_pct: 0.0
+  degraded_speed_mps: 5.0
+  p_ra: 0.25
+expectations:
+  time_to_safe_stop_s: {op: "<=", value: 6.0}
+  degraded_mode_dwell_s: {op: "<=", value: 8.0}
+runs: 120
+version: 1

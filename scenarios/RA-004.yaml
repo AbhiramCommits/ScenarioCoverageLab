@@ -1,0 +1,26 @@
+id: RA-004
+title: RA operator unreachable timeout
+category: remote_assistance
+description: >
+  The vehicle stops at 6 m/s with a failed perception track and requests
+  remote assistance, but no operator connects within the timeout. It must
+  hold at the minimal-risk condition and escalate.
+severity: 3
+requirement_ids: [REQ-RA-02]
+params:
+  initial_speed_mps: 6.0
+  fault_onset_s: 3.0
+  behavior: timeout_hold
+  fault_type: operator_unreachable
+  detect_delay_s: 0.4
+  reaction_delay_s: 0.3
+  decel_limit_mps2: 3.5
+  road_friction: 0.9
+  ra_response_delay_s: 4.0
+  ra_timeout_s: 6.0
+  p_ra: 1.0
+expectations:
+  time_to_safe_stop_s: {op: "<=", value: 4.0}
+  ra_resolution_rate: {op: ">=", value: 0.90}
+runs: 120
+version: 1

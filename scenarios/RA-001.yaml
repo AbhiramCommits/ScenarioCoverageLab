@@ -1,0 +1,29 @@
+id: RA-001
+title: Failed unprotected left needing RA guidance
+category: remote_assistance
+description: >
+  An unprotected left turn is rejected by the planner at 9 m/s when a gap
+  closes. The vehicle stops in the turn pocket and requests guidance to
+  complete or abort the maneuver.
+severity: 2
+requirement_ids: [REQ-RA-01, REQ-RA-02, REQ-RA-03]
+params:
+  initial_speed_mps: 9.0
+  fault_onset_s: 3.0
+  behavior: ra_guidance
+  fault_type: unprotected_left
+  detect_delay_s: 0.3
+  reaction_delay_s: 0.35
+  decel_limit_mps2: 4.0
+  road_friction: 0.9
+  ra_response_delay_s: 2.0
+  resume_speed_mps: 4.0
+  resume_duration_s: 5.0
+  p_ra: 1.0
+expectations:
+  time_to_safe_stop_s: {op: "<=", value: 4.0}
+  handoff_latency_p95_s: {op: "<=", value: 4.0}
+  reaction_time_p95_s: {op: "<=", value: 1.2}
+  ra_resolution_rate: {op: ">=", value: 0.95}
+runs: 120
+version: 1

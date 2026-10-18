@@ -1,0 +1,25 @@
+id: FLT-002
+title: Camera blinding at highway speed
+category: sensor_fault
+description: >
+  Low sun blinds the forward camera at 26 m/s on a wet highway. Perception
+  confidence collapses and the vehicle must perform a controlled stop despite
+  a long detection delay and reduced friction.
+severity: 3
+requirement_ids: [REQ-FP-01]
+params:
+  initial_speed_mps: 26.0
+  fault_onset_s: 5.0
+  behavior: safe_stop
+  fault_type: camera_blinding
+  detect_delay_s: 0.9
+  reaction_delay_s: 0.45
+  decel_limit_mps2: 8.0
+  road_friction: 0.55
+  sensor_dropout_pct: 100.0
+  p_ra: 0.15
+expectations:
+  time_to_safe_stop_s: {op: "<=", value: 4.0}
+  intervention_rate: {op: "<=", value: 0.25}
+runs: 140
+version: 1

@@ -1,0 +1,26 @@
+id: FLT-003
+title: IMU bias fault
+category: sensor_fault
+description: >
+  A slowly developing IMU yaw-rate bias corrupts localization at 14 m/s.
+  The vehicle must detect the inconsistency, stop safely, and avoid excessive
+  remote-assistance escalations.
+severity: 2
+requirement_ids: [REQ-FP-02, REQ-FP-03]
+params:
+  initial_speed_mps: 14.0
+  fault_onset_s: 3.0
+  behavior: safe_stop
+  fault_type: imu_bias
+  detect_delay_s: 0.35
+  reaction_delay_s: 0.30
+  decel_limit_mps2: 6.0
+  road_friction: 0.85
+  sensor_dropout_pct: 40.0
+  p_ra: 0.32
+expectations:
+  time_to_safe_stop_s: {op: "<=", value: 3.5}
+  intervention_rate: {op: "<=", value: 0.20}
+  reaction_time_p95_s: {op: "<=", value: 1.0}
+runs: 130
+version: 1

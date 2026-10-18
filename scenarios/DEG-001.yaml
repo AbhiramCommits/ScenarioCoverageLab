@@ -1,0 +1,26 @@
+id: DEG-001
+title: Compute-node restart in degraded mode
+category: degraded_mode
+description: >
+  The primary compute node restarts at 20 m/s. The backup stack enters
+  degraded mode, limits speed, and brings the vehicle to a minimal-risk
+  condition while retaining lane keeping.
+severity: 3
+requirement_ids: [REQ-DM-01, REQ-DM-02]
+params:
+  initial_speed_mps: 20.0
+  fault_onset_s: 4.0
+  behavior: degraded_stop
+  fault_type: compute_restart
+  detect_delay_s: 0.5
+  reaction_delay_s: 0.4
+  decel_limit_mps2: 5.0
+  road_friction: 0.9
+  sensor_dropout_pct: 35.0
+  degraded_speed_mps: 4.0
+  p_ra: 0.2
+expectations:
+  time_to_safe_stop_s: {op: "<=", value: 8.0}
+  degraded_mode_dwell_s: {op: "<=", value: 8.0}
+runs: 130
+version: 1

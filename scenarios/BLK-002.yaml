@@ -1,0 +1,29 @@
+id: BLK-002
+title: Double-parked vehicle in a narrow lane
+category: stuck_blocked
+description: >
+  A double-parked delivery vehicle blocks the only lane at 8 m/s. After a
+  safe stop the vehicle requests a remote operator to confirm a curb-side
+  bypass.
+severity: 2
+requirement_ids: [REQ-BL-01, REQ-BL-02]
+params:
+  initial_speed_mps: 8.0
+  fault_onset_s: 3.0
+  behavior: blocked_ra
+  fault_type: double_park
+  detect_delay_s: 0.4
+  reaction_delay_s: 0.25
+  decel_limit_mps2: 4.5
+  road_friction: 0.85
+  ra_response_delay_s: 3.0
+  blockage_clear_s: 5.0
+  resume_speed_mps: 5.0
+  resume_duration_s: 4.0
+  p_ra: 1.0
+expectations:
+  time_to_safe_stop_s: {op: "<=", value: 3.5}
+  handoff_latency_p95_s: {op: "<=", value: 8.0}
+  ra_resolution_rate: {op: ">=", value: 0.95}
+runs: 120
+version: 1

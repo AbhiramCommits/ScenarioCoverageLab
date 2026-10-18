@@ -1,0 +1,26 @@
+id: DEG-004
+title: Thermal derating at highway speed
+category: degraded_mode
+description: >
+  The perception compute package thermally derates at 28 m/s. The stack must
+  detect the reduced frame rate, enter degraded mode, and still reach a
+  minimal-risk condition within the requirement window.
+severity: 3
+requirement_ids: [REQ-DM-01, REQ-DM-02]
+params:
+  initial_speed_mps: 28.0
+  fault_onset_s: 4.0
+  behavior: degraded_stop
+  fault_type: thermal_derating
+  detect_delay_s: 1.0
+  reaction_delay_s: 0.6
+  decel_limit_mps2: 3.5
+  road_friction: 0.9
+  sensor_dropout_pct: 25.0
+  degraded_speed_mps: 8.0
+  p_ra: 0.25
+expectations:
+  time_to_safe_stop_s: {op: "<=", value: 8.0}
+  degraded_mode_dwell_s: {op: "<=", value: 12.0}
+runs: 120
+version: 1

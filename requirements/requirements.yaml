@@ -1,0 +1,63 @@
+# Safety requirement catalog for the off-nominal behavior test campaign.
+# `criticality` drives the weighted coverage score (low=1, medium=2, high=3).
+requirements:
+  - id: REQ-FP-01
+    text: On a sensor fault the vehicle shall reach a safe stop within 4 s.
+    category: fault_protection
+    criticality: high
+
+  - id: REQ-FP-02
+    text: A sensor fault shall be detected within 0.7 s at the 95th percentile.
+    category: fault_protection
+    criticality: high
+
+  - id: REQ-FP-03
+    text: Sensor-fault scenarios shall require remote assistance in no more than 20% of runs.
+    category: fault_protection
+    criticality: medium
+
+  - id: REQ-FP-04
+    text: A fault during a lane change shall end in a safe stop within 4.5 s.
+    category: fault_protection
+    criticality: high
+
+  - id: REQ-DM-01
+    text: In degraded mode the vehicle shall reach a minimal-risk condition within 8 s.
+    category: degraded_operation
+    criticality: high
+
+  - id: REQ-DM-02
+    text: Degraded-mode dwell shall not exceed 12 s at the 95th percentile.
+    category: degraded_operation
+    criticality: medium
+
+  - id: REQ-BL-01
+    text: When blocked, the vehicle shall request remote assistance and connect within 8 s at p95.
+    category: blockage_management
+    criticality: high
+
+  - id: REQ-BL-02
+    text: A blocked or stuck vehicle shall reach a safe stop within 4 s.
+    category: blockage_management
+    criticality: high
+
+  - id: REQ-RA-01
+    text: Remote-assistance handoff latency shall not exceed 8 s at p95.
+    category: remote_assistance
+    criticality: high
+
+  - id: REQ-RA-02
+    text: At least 95% of remote-assistance requests shall resolve without a timeout.
+    category: remote_assistance
+    criticality: high
+
+  - id: REQ-RA-03
+    text: Remote-assistance scenarios shall react to a fault within 1.5 s at p95.
+    category: remote_assistance
+    criticality: medium
+
+  # Intentionally uncovered: demonstrates uncovered requirements in the matrix.
+  - id: REQ-RA-04
+    text: Every remote-assistance session shall be archived for seven-year audit retention.
+    category: remote_assistance
+    criticality: low

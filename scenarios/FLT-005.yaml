@@ -1,0 +1,26 @@
+id: FLT-005
+title: Lidar fault during a lane change
+category: sensor_fault
+description: >
+  The primary lidar fails mid-lane-change at 24 m/s. The planner must abort
+  the maneuver, stabilize in-lane, and reach a safe stop without a hard
+  steering transient.
+severity: 3
+requirement_ids: [REQ-FP-04]
+params:
+  initial_speed_mps: 24.0
+  fault_onset_s: 3.0
+  behavior: safe_stop
+  fault_type: lidar_dropout
+  detect_delay_s: 0.30
+  reaction_delay_s: 0.30
+  decel_limit_mps2: 8.0
+  road_friction: 0.8
+  sensor_dropout_pct: 100.0
+  p_ra: 0.20
+  lane_change: true
+expectations:
+  time_to_safe_stop_s: {op: "<=", value: 4.5}
+  intervention_rate: {op: "<=", value: 0.30}
+runs: 120
+version: 1

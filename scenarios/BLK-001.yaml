@@ -1,0 +1,28 @@
+id: BLK-001
+title: Construction blockage requiring remote assistance
+category: stuck_blocked
+description: >
+  A lane closure leaves a single narrow passage at 12 m/s. The vehicle stops
+  when the passage is judged unsafe and requests remote assistance to proceed.
+severity: 2
+requirement_ids: [REQ-BL-01, REQ-BL-02]
+params:
+  initial_speed_mps: 12.0
+  fault_onset_s: 4.0
+  behavior: blocked_ra
+  fault_type: construction_blockage
+  detect_delay_s: 0.3
+  reaction_delay_s: 0.3
+  decel_limit_mps2: 5.0
+  road_friction: 0.9
+  ra_response_delay_s: 2.5
+  blockage_clear_s: 4.0
+  resume_speed_mps: 6.0
+  resume_duration_s: 4.0
+  p_ra: 1.0
+expectations:
+  time_to_safe_stop_s: {op: "<=", value: 4.0}
+  handoff_latency_p95_s: {op: "<=", value: 5.0}
+  intervention_rate: {op: "<=", value: 1.0}
+runs: 120
+version: 1

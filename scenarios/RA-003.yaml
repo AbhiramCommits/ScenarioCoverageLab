@@ -1,0 +1,28 @@
+id: RA-003
+title: RA handoff while occluded at an intersection
+category: remote_assistance
+description: >
+  The vehicle stops at 7 m/s for an occluded crossing and cannot resolve the
+  scene from onboard sensors. A remote operator receives a short telemetry
+  handoff and authorizes a creep maneuver.
+severity: 2
+requirement_ids: [REQ-RA-01, REQ-RA-03]
+params:
+  initial_speed_mps: 7.0
+  fault_onset_s: 3.5
+  behavior: ra_guidance
+  fault_type: occlusion_handoff
+  detect_delay_s: 0.5
+  reaction_delay_s: 0.35
+  decel_limit_mps2: 3.5
+  road_friction: 0.7
+  ra_response_delay_s: 3.0
+  resume_speed_mps: 3.0
+  resume_duration_s: 5.0
+  p_ra: 1.0
+expectations:
+  time_to_safe_stop_s: {op: "<=", value: 4.0}
+  handoff_latency_p95_s: {op: "<=", value: 5.5}
+  reaction_time_p95_s: {op: "<=", value: 1.5}
+runs: 120
+version: 1
