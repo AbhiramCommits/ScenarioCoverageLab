@@ -205,7 +205,7 @@ git add coverage/baseline.json
 
 ## RESULTS
 
-All figures below are from the final `make run` of this build on 2026-10-18, seed **20270601**, and are traceable to:
+All figures below are from my final `make run` on 2026-10-18 on my M3 MacBook Air, seed **20270601**, and are traceable to:
 
 - `data/simulation_summary.json`
 - `artifacts/metrics.json` / `artifacts/metrics_by_scenario.csv`
